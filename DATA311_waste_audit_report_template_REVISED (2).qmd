@@ -60,6 +60,16 @@ and separately in the rubric handout.
 
 *Explain the purpose of the waste-audit data system and its role in tracking waste and evaluating future interventions. Identify the client and audiences, summarize relevant campus sustainability or zero-waste priorities with citations, and preview the questions this report addresses. Distinguish system development from a completed intervention evaluation.*
 
+This report documents the development of our waste-audit data system for Cal Poly Humboldt. The system collects, cleans and stores waste-audit data so that the client can track how much waste is going to landfill, being recycled or composted. This system also allows the client to evaluate if they need to have future interventions, such as new bins or better signage and composting programs.
+
+### Questions This Report Addresses
+
+ 1. What data does the system collect, and how is the data structured and cleaned?
+ 2. How does the system report waste volumes and diversion rates?
+ 3. How can it support the evaluation of future interventions?
+
+This report covers system development: design, data pipeline and baseline. It does not evaluate a completed intervention.
+
 # Methods
 
 *Explain how you designed, evaluated, and tested the systems and analyses. Use language accessible to a nontechnical client; point interested readers to supporting files for technical detail.*
