@@ -56,7 +56,7 @@ and separately in the rubric handout.
 
 *In approximately one page or less, state the client's problem, what your team built, your recommended system, the most useful demonstration results, the audit-size recommendation, and practical next steps. This section should stand alone for campus leaders. Write it last.*
 
-# Introduction
+# Introduction(STARTED, NOT DONE THO)
 
 *Explain the purpose of the waste-audit data system and its role in tracking waste and evaluating future interventions. Identify the client and audiences, summarize relevant campus sustainability or zero-waste priorities with citations, and preview the questions this report addresses. Distinguish system development from a completed intervention evaluation.*
 
