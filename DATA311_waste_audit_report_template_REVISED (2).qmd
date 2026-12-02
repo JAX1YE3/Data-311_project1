@@ -94,7 +94,7 @@ This report covers system development: design, data pipeline and baseline. It do
 
 *Explain the criteria your team chose to compare its two working prototypes. Suggested criteria include ease of data entry, data accuracy and integrity, producing summaries, growth to many audits, maintenance, costs, required staff expertise, and support for before/after intervention comparisons. Use criteria appropriate to the client's needs, and explain how you evaluated both options fairly. Not every criterion needs a numerical score.*
 
-## Economic and Sustainability Metric Definitions
+## Economic and Sustainability Metric Definitions(NOT DONE, I DID THE SUSTAINABILITY METRIC, WE NEED ECONOMIC METRIC)
 
 *Define one economic metric and one sustainability metric using an explicit formula, units, and interpretation. Explain why each is important to campus decision-makers or students; identify which inputs come from the audit system versus campus documents, literature, or other outside estimates. State assumptions and uncertainty. These metrics do not have to be the outcome for the intervention analysis.*
 
