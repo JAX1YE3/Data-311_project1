@@ -2,7 +2,11 @@
 title: "Campus Waste Audit Data System: Design and Recommendations"
 subtitle: "A proposal for collecting, storing, and using audit data"
 author:
-  - "Team name and members"
+  - "Team DND"
+  - Ryan
+  - Joey
+  - Katayoon
+  - Justin
 date: today
 format:
   html:
