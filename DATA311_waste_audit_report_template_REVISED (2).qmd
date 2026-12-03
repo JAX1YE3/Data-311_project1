@@ -149,7 +149,11 @@ We used the audit data to sort bin contents into three groups: landfill, recycla
 
 ## Special Focus Deliverable and Findings
 
-*Show the deliverable (or an appropriate preview and link) and summarize what was learned or produced. Explain how it could improve the system, its usefulness, or campus decision-making.*
+Our special-focus deliverable is a guide about worm composting at Cal Poly Humboldt. We researched Local Worm Guy to find out what materials they accept, what materials they do not accept, and the estimated costs of their services. We found that some products labeled as compostable, such as bioplastics and commercially compostable containers, are not accepted by their composting service.
+
+This information could help the school make better decisions about which products to purchase and educate students on proper waste disposal. Future audits could also separate materials accepted by Local Worm Guy from other compostable materials to better understand how much waste could be diverted through their service.
+
+[Special Focus Deliverable](Special%20Focus%20Deliverable.pdf)
 
 # Conclusion
 
