@@ -113,6 +113,8 @@ Units: Compost and Landfill are in pounds from the audit. The final result is a 
 
 *State your team's chosen question or opportunity, why the client might care, how you investigated it, and what independent deliverable you created. Point to the submitted artifact.*
 
+Our special focus is figuring out what percentage of the compost is actually compostable and how much of that percentage is actually compostable by worms. An additional goal we also want to figure out is the costs of composting with worms and what we do with the stuff that isn't compostable with worms.
+
 # Results
 
 *Present evidence, not only descriptions. Clearly label what comes from the three actual audits, from synthetic system-testing records, and from the separate statistical simulation. Use informative figures and tables and explain the implication of each.*
