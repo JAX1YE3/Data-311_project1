@@ -60,6 +60,17 @@ and separately in the rubric handout.
 
 *In approximately one page or less, state the client's problem, what your team built, your recommended system, the most useful demonstration results, the audit-size recommendation, and practical next steps. This section should stand alone for campus leaders. Write it last.*
 
+The problem. Cal Poly Humboldt needs a reliable way to track how much waste goes to landfill, recycling, and compost, and to tell whether future changes like new bins or better signage actually help.
+
+What we built. We designed and tested two ways to store audit records: a spreadsheet and a relational database (SQL). We entered two real landfill audits and one real building audit into both, then tested them with clearly labeled synthetic data. We also defined two metrics: the compost diversion rate (sustainability
+
+Special focus. Because a lot of our campus compost goes to our local worm composter, we looked at how much of the compost is actually worm-compatible and what the costs and alternatives are for material worms can't process.
+
+
+
+
+
+
 # Introduction(STARTED, NOT DONE THO)
 
 *Explain the purpose of the waste-audit data system and its role in tracking waste and evaluating future interventions. Identify the client and audiences, summarize relevant campus sustainability or zero-waste priorities with citations, and preview the questions this report addresses. Distinguish system development from a completed intervention evaluation.*
