@@ -131,6 +131,12 @@ We used the audit data to sort bin contents into three groups: landfill, recycla
 
 *Demonstrate that you entered the two landfill audits and one building audit into both prototypes. Present at least one useful summary calculated from these records, with units and an explanation of what it means to the client. You may choose the summary and how best to present it. Explain what three audits cannot establish; do not claim they demonstrate an intervention effect.*
 
+We entered our two Library landfill audits into our spreadsheet prototype. Between the two audits, we recorded a total of 125.66 pounds of waste, consisting of 46.34 pounds of landfill, 20.02 pounds of recycling, and 59.30 pounds of compostable materials.
+
+Approximately 63.12% of the recorded waste by weight could have been separated into recycling or compost instead of landfill. This shows that there is an opportunity for the campus to reduce landfill waste by improving waste disposal practices and educating students.
+
+However, our sample size is too small to represent the entire campus. We also cannot determine whether an intervention would improve waste disposal practices based on these audits alone.
+
 ## Synthetic Data Testing Results
 
 *Report the amount of synthetic data used, how each prototype performed when you entered the records and produced a summary, and what you learned about system reliability or limitations. Include enough evidence to substantiate the results without prescribing a particular demonstration. Label synthetic results clearly so they cannot be mistaken for real campus observations.*
