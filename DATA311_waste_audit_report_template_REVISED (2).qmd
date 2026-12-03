@@ -130,6 +130,18 @@ Compost and Landfill are in pounds from the audit. The final result is a percent
 
 *Define the outcome as compostable weight found in landfill divided by total audited landfill weight, before and after an intervention. Explain the meaningful change you want to detect, the upper bounds on Type I and Type II error rates, the sampling units, key assumptions, and how simulation determines the required audit effort. Describe the hypothesis test and decision rule you will use in a worked example with hypothetical before/after data. Weight is not a count of independent Bernoulli trials; explain why a standard two-proportion binomial test may not apply.*
 
+For each landfill audit, we calculate the compostable fraction:
+
+Compostable fraction = compostable weight found in landfill (lbs) / total audited landfill weight (lbs)
+
+A lower fraction after an intervention (such as new signage or bins) means less compostable material is being thrown away. In our spreadsheet, this is the compost weight recorded in landfill audits divided by their total weight.
+
+We want to detect a drop of 10 percentage points, for example from [40%] to [30%]. Smaller changes would be hard to separate from normal audit-to-audit variation and probably wouldn't justify the cost of an intervention.
+
+We set the Type I error rate, which is when falsely conclude the intervention worked when it didn't at no more than 5%. We set the Type II error rate, which is when we missed a real change of the size above at no more than 20%, which means at least 80% power. The sampling unit is one landfill audit: one bin or building sorted in one week. Each audit produces one compostable fraction, and these fractions are what we compare before and after.
+
+Some key assumptions that we have are that audits are independent of one another, audits are representative of campus landfill waste and before and after audits are collected the same way (same sorting rules, similar locations and times). 
+
 ## Special Focus: [Insert Topic]
 
 *State your team's chosen question or opportunity, why the client might care, how you investigated it, and what independent deliverable you created. Point to the submitted artifact.*
