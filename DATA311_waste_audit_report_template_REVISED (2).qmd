@@ -101,6 +101,12 @@ Our spreadsheet currently contains two landfill audits from the Library. During 
 
 *Introduce both storage approaches for a reader who has never used SQL: explain what a relational database is, how its linked tables differ from a spreadsheet, and why these differences might matter for campus audits. Describe the designs your team actually built, their required fields, and how audit records can be entered and summarized. Explain technical terms such as tables, keys, and relationships in plain language; include a diagram if useful. Link to the submitted spreadsheet and SQL files in the team GitHub repository.*
 
+Spreadsheet. A spreadsheet stores everything in one grid. Each row is one audit record, and each column is a piece of information, such as building, week, or compost weight. It is very easy to start and needs little training, if at all. 
+
+Relational database. A relational database stores information in several separate tables that are linked together. A table is like one spreadsheet tab that holds a single kind of thing, such as buildings or audits. Each row in a table has a key, a unique ID (like a building ID number) that identifies it. A relationship is a link between tables made by using one table's key inside another. For example, each audit row stores a building ID instead of retyping the building's name, and that ID points to the matching row in the buildings table. We query the database using SQL, a language for asking it questions like "total landfill weight per building."
+
+Why these differences matter. In a spreadsheet, the same building name or unit can be typed in different ways, and a typo can quietly create a "new" building. In a database, each building is stored once, so entries stay consistent and the system can reject invalid or incomplete records. This becomes more important as audits accumulate over many terms and buildings. However, one tradeoff is that a database takes more setup and skill to use.
+
 ## Validation and System Testing
 
 *Describe how you entered the two real landfill audits and one real building audit into both prototypes and tested them with substantial, clearly labeled synthetic audit records. Explain how the synthetic data were generated and what checks showed that each system stores records and produces accurate summaries. Choose additional checks that are useful for your design; you do not need to follow a prescribed test script.*
