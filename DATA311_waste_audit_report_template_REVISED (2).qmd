@@ -82,6 +82,10 @@ This report covers system development: design, data pipeline and baseline. It do
 
 *Describe the client's required fields: building, week, compost weight and volume, landfill weight and volume, recycling weight and volume, and comments. Specify units, data definitions, and how missing data are recorded. Identify any additional fields your team introduced and why. Explain the two landfill audits and one building audit collected for this project and any preparation of those data; do not invent or infer values.*
 
+The client requires us to collect the building, week, compost weight and volume, landfill weight and volume, recycling weight and volume, and any additional comments about the audit. We measure weight in pounds and volume as a percentage. The comments are used to record unusual items found during the audit and any recommendations.
+
+Our spreadsheet currently contains two landfill audits from the Library. During these audits, we separated the waste into landfill, recycling, and compostable materials. We then recorded their weights and estimated their percentages by volume. We entered these measurements into our spreadsheet along with comments from each audit.
+
 ## Spreadsheet and Relational Database Prototypes
 
 *Introduce both storage approaches for a reader who has never used SQL: explain what a relational database is, how its linked tables differ from a spreadsheet, and why these differences might matter for campus audits. Describe the designs your team actually built, their required fields, and how audit records can be entered and summarized. Explain technical terms such as tables, keys, and relationships in plain language; include a diagram if useful. Link to the submitted spreadsheet and SQL files in the team GitHub repository.*
