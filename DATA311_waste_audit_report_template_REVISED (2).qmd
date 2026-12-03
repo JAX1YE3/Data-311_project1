@@ -177,6 +177,12 @@ This information could help the school make better decisions about which product
 
 ## Limitations and Future Work
 
+One of the biggest limitations of our project is the small number of actual audits. We cannot assume that our results accurately represent the entire campus. Synthetic data can help us test our storage systems, but it does not represent actual campus waste.
+
+Another limitation is that we did not strictly separate worm-compatible materials from other compostable materials during our audits. The costs we found for worm composting may also differ from what the campus would actually pay.
+
+In the future, we recommend conducting more audits across different buildings and weeks, separating worm-compatible materials, and collecting data before and after an intervention to determine whether waste disposal practices have improved.
+
 *Discuss limitations of three actual audits, synthetic testing, external metric estimates, and simulation assumptions. Identify practical next steps that could strengthen future intervention evaluation.*
 
 # References
