@@ -121,7 +121,7 @@ Our special focus is figuring out what percentage of the compost is actually com
 
 worms are very picky. Foods such as meat and oily foods can harm a worm's system and things such as plastic and compostable packing that doesn't break down can make our local worm guy's job harder. If a large percentage of our compost is unsuitable for worm composting, our campus could face extra costs or having to throw our compost to a landfill. Knowing these numbers can help our  decision-makers adjust signage, bin placement, and what we ask people to put in compost.
 
-We used the audit data to sort bin contents into three groups: landfill, recyclables and compostable. Because we had prior knowledge of what was actually compostable with worms, we were able to put all the worm-compostable items in the compost bins while items such as coffee lids, which said they were compostable, were put in landfill bins. 
+We used the audit data to sort bin contents into three groups: landfill, recyclables and compostable. Because we had some prior knowledge of what was actually compostable with worms, we were able to most of all the worm-compostable items in the compost bins while items such as coffee lids, which said they were compostable, were put in landfill bins. 
 
 # Results
 
