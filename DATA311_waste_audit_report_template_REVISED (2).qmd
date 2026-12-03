@@ -103,7 +103,7 @@ A sustainability metric that we are using in this system is waste diversion metr
 \text{Compost Diversion Rate (\%)} = \left( \frac{\text{Compost}}{\text{Compost} + \text{Landfill}} \right) \times 100
 $$ and this measures the percentage of compost captured. This metric is very important to campus decision-makers because it shows whether current bin placement, signage, and education are working. It also helps them track progress toward campus zero-waste goals. 
 
-Units: Compost and Landfill are in pounds from the audit. The final result is a percentage. 
+Compost and Landfill are in pounds from the audit. The final result is a percentage. 
 
 ## Simulation and Hypothesis Test for Intervention Evaluation
 
