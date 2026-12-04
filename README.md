@@ -4,7 +4,7 @@
 
 A data system for Cal Poly Humboldt to record waste audits, track how much waste goes to landfill, recycling and compost, and test whether interventions (new bins, signage, worm composting) change those amounts.
 
-| Role | Member | Accountable for |
+| Role | Member |
 |---|---|---|
 | Project Manager | Ryan |
 | Technical Lead | Joey |
