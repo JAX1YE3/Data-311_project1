@@ -78,16 +78,12 @@ divertible_frac = (audit["Compostable"] + audit["Recycling"]) / total
 
 # Executive Summary {-}
 
-*In approximately one page or less, state the client's problem, what your team built, your recommended system, the most useful demonstration results, the audit-size recommendation, and practical next steps. This section should stand alone for campus leaders. Write it last.*
-
 Cal Poly Humboldt needs a reliable way to track waste going to landfill, recycling, and compost, and to tell whether changes such as new bins or signage help. We designed a spreadsheet and a relational (SQL) database to store audit records, defined a sustainability and an economic metric, and used simulation to estimate how much auditing an intervention study needs.
 
 In our two Library landfill audits, `{python} f"{divertible_frac:.0%}"` of the sorted weight was recyclable or compostable. We recommend a phased approach: collect data in the spreadsheet now and move to the database as audits accumulate.
 
 
-# Introduction(STARTED, NOT DONE THO)
-
-*Explain the purpose of the waste-audit data system and its role in tracking waste and evaluating future interventions. Identify the client and audiences, summarize relevant campus sustainability or zero-waste priorities with citations, and preview the questions this report addresses. Distinguish system development from a completed intervention evaluation.*
+# Introduction
 
 This report documents the development of our waste-audit data system for Cal Poly Humboldt. The system collects, cleans and stores waste-audit data so that the client can track how much waste is going to landfill, being recycled or composted. This system also allows the client to evaluate if they need to have future interventions, such as new bins or better signage and composting programs.
 
@@ -101,11 +97,7 @@ This report covers system development: design, data pipeline and baseline. It do
 
 # Methods
 
-*Explain how you designed, evaluated, and tested the systems and analyses. Use language accessible to a nontechnical client; point interested readers to supporting files for technical detail.*
-
 ## Client Data Requirements and Actual Audits
-
-*Describe the client's required fields: building, week, compost weight and volume, landfill weight and volume, recycling weight and volume, and comments. Specify units, data definitions, and how missing data are recorded. Identify any additional fields your team introduced and why. Explain the two landfill audits and one building audit collected for this project and any preparation of those data; do not invent or infer values.*
 
 The client requires us to collect the building, week, compost, landfill, and recycling weights and volumes, and any comments about the audit. We measure weight in pounds and volume as a percentage of the total. Comments record unusual items and recommendations. A value of 0 means none of that material was found, and "N/A" means it was not recorded.
 
@@ -113,29 +105,31 @@ Our spreadsheet currently contains two real Library landfill audits and 100 clea
 
 ## Spreadsheet and Relational Database Prototypes
 
-*Introduce both storage approaches for a reader who has never used SQL: explain what a relational database is, how its linked tables differ from a spreadsheet, and why these differences might matter for campus audits. Describe the designs your team actually built, their required fields, and how audit records can be entered and summarized. Explain technical terms such as tables, keys, and relationships in plain language; include a diagram if useful. Link to the submitted spreadsheet and SQL files in the team GitHub repository.*
-
 Spreadsheet: A spreadsheet stores everything in one grid. Each row is one audit record, and each column is a piece of information, such as building, week, or compost weight. It is very easy to start and needs little training, if at all. 
 
 Relational database: A relational database stores information in several separate tables that are linked together. A table is like one spreadsheet tab that holds a single kind of thing, such as buildings or audits. Each row in a table has a key, a unique ID (like a building ID number) that identifies it. A relationship is a link between tables made by using one table's key inside another. For example, each audit row stores a building ID instead of retyping the building's name, and that ID points to the matching row in the buildings table. We query the database using SQL, a language for asking it questions like "total landfill weight per building."
 
 Why these differences matter: In a spreadsheet, the same building name or unit can be typed in different ways, and a typo can quietly create a "new" building. In a database, each building is stored once, so entries stay consistent and the system can reject invalid or incomplete records. This becomes more important as audits accumulate over many terms and buildings. However, one tradeoff is that a database takes more setup and skill to use.
+Link to spreadsheet: 
+https://github.com/JAX1YE3/Data-311_project1/blob/1c380ab1c0305bc0332d7e82df2f1d028dd50fd1/data/landfill_recyc_comp_audit.xlsx
+link to SQL files: 
+https://github.com/JAX1YE3/Data-311_project1/blob/1c380ab1c0305bc0332d7e82df2f1d028dd50fd1/analysis/Waste_Audits.sql
+https://github.com/JAX1YE3/Data-311_project1/blob/1c380ab1c0305bc0332d7e82df2f1d028dd50fd1/analysis/Waste_Insertion.sql
+https://github.com/JAX1YE3/Data-311_project1/blob/1c380ab1c0305bc0332d7e82df2f1d028dd50fd1/analysis/Waste_Query.sql
 
 ## Validation and System Testing
 
-*Describe how you entered the two real landfill audits and one real building audit into both prototypes and tested them with substantial, clearly labeled synthetic audit records. Explain how the synthetic data were generated and what checks showed that each system stores records and produces accurate summaries. Choose additional checks that are useful for your design; you do not need to follow a prescribed test script.*
+We entered two real Library landfill audits into our spreadsheet, along with 100 synthetic records labeled "Synthetic Data." We generated the synthetic records in Python using a fixed random seed, so the same values can be reproduced. Compost weights ranged from 10 to 65 lb, landfill from 15 to 80 lb, recycling from 5 to 45 lb, and other material from 0 to 1.2 lb. Buildings, audit types, volume percentages, and comments were also randomly generated.
 
-We test with the real audits and clearly labeled synthetic records. Checks include matching record counts, matching weight totals by building across both systems, and rejecting negative or missing weights.
+To test summaries, we loaded the synthetic records into a temporary SQLite database and compared landfill totals by building with totals calculated separately in pandas. The totals matched for all six synthetic buildings. This confirms that the summary query works on these records, but it does not test data entry or rejection of invalid values.
 
 ## Criteria for Comparing Storage Systems
 
-*Explain the criteria your team chose to compare its two working prototypes. Suggested criteria include ease of data entry, data accuracy and integrity, producing summaries, growth to many audits, maintenance, costs, required staff expertise, and support for before/after intervention comparisons. Use criteria appropriate to the client's needs, and explain how you evaluated both options fairly. Not every criterion needs a numerical score.*
+We compared the two storage options on five criteria. Ease of entry matters because student auditors may have little training. Data integrity matters because typos or missing values can distort totals. Maintenance reflects the work needed to keep records organized as audits accumulate. Cost includes software, setup time, and skills that the staff needs. Before/after comparison reflects how easily staff can select records by building and date to evaluate an intervention.
 
-We compare ease of entry, data integrity, maintenance, cost and support for before/after comparisons.
+We considered each criterion for both options and judged them qualitatively, based on their features and our experience with the spreadsheet.
 
-## Economic and Sustainability Metric Definitions(NOT DONE, I DID THE SUSTAINABILITY METRIC, WE NEED ECONOMIC METRIC)
-
-*Define one economic metric and one sustainability metric using an explicit formula, units, and interpretation. Explain why each is important to campus decision-makers or students; identify which inputs come from the audit system versus campus documents, literature, or other outside estimates. State assumptions and uncertainty. These metrics do not have to be the outcome for the intervention analysis.*
+## Economic and Sustainability Metric Definitions
 
 ### Sustainability Metric
 A sustainability metric that we are using in this system is waste diversion metric. This metric measures the proportion of total compostable organic waste generated on campus that is successfull captured in the compost bins rather than being lost in the landfill or recycling bins. If the value is near 100%, it means nearly all food scraps and compostable items are being properly sorted. A low percentage reveals that we are significantly missing compostable items. The way we can calculate this is $$
@@ -144,7 +138,7 @@ $$ and this measures the percentage of compost captured. This metric is very imp
 
 Compost and Landfill are in pounds from the audit. The final result is a percentage. 
 
-### Financial Metric: Landfill Cost Percentage
+### Economic Metric: Landfill Cost Percentage
 
 $$
 \text{Landfill cost share} = \frac{\text{Landfill cost}}{\text{Total known waste costs}} \times 100 = \frac{296{,}000}{367{,}500} \times 100 = 80.54\%
@@ -173,8 +167,6 @@ We cannot yet estimate savings because we need annual waste weights and to know 
 
 ## Simulation and Hypothesis Test for Intervention Evaluation
 
-*Define the outcome as compostable weight found in landfill divided by total audited landfill weight, before and after an intervention. Explain the meaningful change you want to detect, the upper bounds on Type I and Type II error rates, the sampling units, key assumptions, and how simulation determines the required audit effort. Describe the hypothesis test and decision rule you will use in a worked example with hypothetical before/after data. Weight is not a count of independent Bernoulli trials; explain why a standard two-proportion binomial test may not apply.*
-
 For each landfill audit, we calculate the compostable fraction:
 
 Compostable fraction = compostable weight found in landfill (lbs) / total audited landfill weight (lbs)
@@ -187,13 +179,11 @@ We set the Type I error rate, which is when falsely conclude the intervention wo
 
 Some key assumptions that we have are that audits are independent of one another, audits are representative of campus landfill waste and before and after audits are collected the same way (same sorting rules, similar locations and times). 
 
-## Special Focus: [Insert Topic]
-
-*State your team's chosen question or opportunity, why the client might care, how you investigated it, and what independent deliverable you created. Point to the submitted artifact.*
+## Special Focus: [Worm Composting]
 
 Our special focus is figuring out what percentage of the compost is actually compostable and how much of that percentage is actually compostable by worms. Since a lot of our compost goes to a local worm guy, anything the worms can't process is either a burden on the vendor or gets lost. An additional goal we also want to figure out is the costs of composting with worms and what we do with the stuff that isn't compostable with worms.
 
-worms are very picky. Foods such as meat and oily foods can harm a worm's system and things such as plastic and compostable packing that doesn't break down can make our local worm guy's job harder. If a large percentage of our compost is unsuitable for worm composting, our campus could face extra costs or having to throw our compost to a landfill. Knowing these numbers can help our  decision-makers adjust signage, bin placement, and what we ask people to put in compost.
+Worms are very picky. Foods such as meat and oily foods can harm a worm's system and things such as plastic and compostable packing that doesn't break down can make our local worm guy's job harder. If a large percentage of our compost is unsuitable for worm composting, our campus could face extra costs or having to throw our compost to a landfill. Knowing these numbers can help our  decision-makers adjust signage, bin placement, and what we ask people to put in compost.
 
 We used the audit data to sort bin contents into three groups: landfill, recyclables and compostable. Because we had some prior knowledge of what was actually compostable with worms, we were able to most of all the worm-compostable items in the compost bins while items such as coffee lids, which said they were compostable, were put in landfill bins. 
 
