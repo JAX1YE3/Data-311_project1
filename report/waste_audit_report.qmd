@@ -110,6 +110,7 @@ Spreadsheet: A spreadsheet stores everything in one grid. Each row is one audit 
 Relational database: A relational database stores information in several separate tables that are linked together. A table is like one spreadsheet tab that holds a single kind of thing, such as buildings or audits. Each row in a table has a key, a unique ID (like a building ID number) that identifies it. A relationship is a link between tables made by using one table's key inside another. For example, each audit row stores a building ID instead of retyping the building's name, and that ID points to the matching row in the buildings table. We query the database using SQL, a language for asking it questions like "total landfill weight per building."
 
 Why these differences matter: In a spreadsheet, the same building name or unit can be typed in different ways, and a typo can quietly create a "new" building. In a database, each building is stored once, so entries stay consistent and the system can reject invalid or incomplete records. This becomes more important as audits accumulate over many terms and buildings. However, one tradeoff is that a database takes more setup and skill to use.
+
 Link to spreadsheet: 
 https://github.com/JAX1YE3/Data-311_project1/blob/1c380ab1c0305bc0332d7e82df2f1d028dd50fd1/data/landfill_recyc_comp_audit.xlsx
 
@@ -193,37 +194,145 @@ We used the audit data to sort bin contents into three groups: landfill, recycla
 
 # Results
 
-*Present evidence, not only descriptions. Clearly label what comes from the three actual audits, from synthetic system-testing records, and from the separate statistical simulation. Use informative figures and tables and explain the implication of each.*
-
 ## Data Entry and Summary Using Actual Audits
 
-*Demonstrate that you entered the two landfill audits and one building audit into both prototypes. Present at least one useful summary calculated from these records, with units and an explanation of what it means to the client. You may choose the summary and how best to present it. Explain what three audits cannot establish; do not claim they demonstrate an intervention effect.*
+```{python}
+#| label: tbl-actual
+#| tbl-cap: "Actual data: net weight (lb) from two Library landfill audits"
+t = audits.copy()
+t["Combined"] = t.sum(axis=1)
+t.loc["Total"] = t.sum()
+t.round(2)
+```
 
-We entered our two Library landfill audits into our spreadsheet prototype. Between the two audits, we recorded a total of 125.66 pounds of waste, consisting of 46.34 pounds of landfill, 20.02 pounds of recycling, and 59.30 pounds of compostable materials.
+```{python}
+#| label: fig-actual
+#| fig-cap: "Actual data: material found in each Library landfill audit (lb)"
+ax = audits.T.plot.bar(rot=0)
+ax.set_ylabel("Weight (lb)");
+```
 
-Approximately 63.12% of the recorded waste by weight could have been separated into recycling or compost instead of landfill. This shows that there is an opportunity for the campus to reduce landfill waste by improving waste disposal practices and educating students.
+| Volume (%) | Audit A | Audit B (with bags) |
+|:--|--:|--:|
+| Landfill | 50 | 60 |
+| Mixed recycling | 14 | 20 |
+| Compost | 35 | 20 |
+| Universal waste | 1 | 0 |
 
-However, our sample size is too small to represent the entire campus. We also cannot determine whether an intervention would improve waste disposal practices based on these audits alone.
+: Actual data: visual volume estimates {#tbl-volume}
+
+Of `{python} f"{total:.2f}"` lb in these three categories, `{python} f"{divertible_frac:.1%}"` could have been recycled or composted. The compostable share was `{python} f"{audits.loc['Compostable','Audit A']/audits['Audit A'].sum():.0%}"` in Audit A and `{python} f"{audits.loc['Compostable','Audit B']/audits['Audit B'].sum():.0%}"` in Audit B. Audit A also had 0.76 lb of universal waste, not included above.
+
+**Notable items.** Audit A: one fork (scrap metal) and many cartons. Audit B: a battery, wires, two Narcan units, a pointer, a computer chip, a microSD card, and maggots. We also recommended teaching people how to compost coffee-related items.
+
+Two audits from one building cannot represent the campus or show the effect of an intervention
 
 ## Synthetic Data Testing Results
 
-*Report the amount of synthetic data used, how each prototype performed when you entered the records and produced a summary, and what you learned about system reliability or limitations. Include enough evidence to substantiate the results without prescribing a particular demonstration. Label synthetic results clearly so they cannot be mistaken for real campus observations.*
+```{python}
+#| label: tbl-synthetic
+#| tbl-cap: "SYNTHETIC data: database totals checked against direct totals"
+records = pd.read_excel("landfill_recyc_comp_audit.xlsx",
+                        sheet_name="Audit_Records")
+syn = records[records["record_type"] == "Synthetic Data"]
+
+con = sqlite3.connect(":memory:")
+syn.to_sql("audits", con, index=False)
+sql = pd.read_sql("""SELECT building, COUNT(*) AS records,
+    SUM(landfill_wt_lbs) AS landfill_lb FROM audits
+    GROUP BY building ORDER BY building""", con)
+direct = syn.groupby("building")["landfill_wt_lbs"].sum().sort_index()
+sql["matches"] = np.isclose(sql["landfill_lb"], direct.values)
+sql.round(2)
+```
+
+We generated `{python} len(syn)` synthetic records with a seeded Python script and added them to the spreadsheet. The check above confirms that SQL and pandas give the same landfill totals by building
 
 ## Comparison and Storage Recommendation
 
-*Compare the spreadsheet and relational database prototypes side by side, ideally using a concise table with your chosen criteria. Suggested dimensions include ease of use, data integrity, summaries and retrieval, scalability, maintenance, cost, staff skills, and intervention-analysis support. Explain the most important tradeoffs in ordinary language. Recommend a spreadsheet, database, hybrid, or phased approach and justify that decision for the client's resources and goals.*
+| Criterion | Spreadsheet | Relational database |
+|:--|:--|:--|
+| Ease of entry | Easy | Needs a form or import step |
+| Data integrity | Relies on validation rules and care | Enforced by keys and constraints |
+| Summaries | Pivot tables | Reusable SQL queries |
+| Growth and maintenance | Harder as files multiply | Scales well |
+| Cost and skills | Low | Setup time and SQL knowledge |
+| Before/after analysis | Manual filtering | Query by date and building |
+
+We recommend starting with the spreadsheet, using fixed building names and input validation, then moving to the database as more buildings and terms are added.
+
 
 ## Economic and Sustainability Metrics: Examples
 
-*Demonstrate each metric with actual audit data when possible, or a clearly labeled hypothetical example otherwise. Present the calculated value, units, assumptions, source citations, and how campus staff or students might use it. Explain any data not currently available.*
+**Sustainability: diversion rate.** In our two Library landfill audits, 79.34 of 126.44 lb was compost or recycling, a diversion rate of 62.8%. This shows an opportunity to improve sorting through signage, bin access, and education.
+
+**Financial: landfill cost share.** Landfill accounts for \$296,000 of \$367,500 in known annual waste costs, or 80.54%. This makes landfill waste a clear target for reduction, although we cannot yet estimate the savings.
+
 
 ## Audit Effort and Simulation Findings
 
-*Present the amount of auditing required under your assumptions, the meaningful difference to detect, and the simulated Type I error and power (or Type II error). Translate the result into practical advice about how many independent units and/or how much waste to audit. Explain how at least one important assumption changes the recommendation.*
+```{python}
+#| label: tbl-power
+#| tbl-cap: "SIMULATION: audits needed per period for 80% power"
+def rejection_rate(n, p0, p1, sd, sims=10000):
+    r = np.random.default_rng(422)
+    def draw(p):
+        k = p * (1 - p) / sd**2 - 1
+        return r.beta(p * k, (1 - p) * k, (sims, n))
+    before, after = draw(p0), draw(p1)
+    res = stats.ttest_ind(before, after, axis=1, equal_var=False,
+                          alternative="greater")
+    return np.mean(res.pvalue < 0.05)
+
+rows = []
+for sd in [0.07, 0.10, 0.15]:
+    n = next(n for n in range(3, 101)
+             if rejection_rate(n, 0.47, 0.37, sd) >= 0.80)
+    rows.append({"SD (points)": int(sd * 100), "Audits per period": n,
+                 "Power": round(rejection_rate(n, 0.47, 0.37, sd), 3),
+                 "Type I error": round(rejection_rate(n, 0.47, 0.47, sd), 3)})
+power = pd.DataFrame(rows)
+power
+```
+
+We simulated audits to find how many are needed to detect a drop in the compostable fraction from 47% to 37%, with at least 80% power and about a 5% chance of a false positive. With a standard deviation of 10 points, this takes about `{python} int(power.loc[1, "Audits per period"])` audits before the intervention and the same number after.
+
+The estimate depends heavily on how much audits vary. It ranges from `{python} int(power.loc[0, "Audits per period"])` audits per period at 7 points to `{python} int(power.loc[2, "Audits per period"])` at 15 points. Our two real audits were 60% and 38% compostable, so we recommend planning for the higher number until more baseline audits give a better estimate of variation.
+
 
 ## Worked Example: Evaluating an Intervention
 
-*Invent a realistic intervention and use clearly labeled hypothetical before/after audit measurements to carry out the hypothesis test described in Methods. Show the compostable and total landfill weights, the before/after compostable fractions, the estimated change, and the test result (with a p-value or equivalent decision measure and uncertainty interval when appropriate). State whether the evidence supports a change and interpret the size of the change for campus decision-makers. Explain why an observed change, even if statistically significant, does not by itself establish that the intervention caused it. Ensure the test matches the sampling assumptions used in your simulation.*
+Suppose we add picture-based signs above Library bins. All data below are **hypothetical**.
+
+```{python}
+#| label: tbl-worked
+#| tbl-cap: "HYPOTHETICAL data: landfill audits before and after new signs"
+n = int(power.loc[1, "Audits per period"])
+total_b = rng.uniform(20, 35, n).round(1)
+total_a = rng.uniform(20, 35, n).round(1)
+comp_b = (total_b * rng.normal(0.47, 0.08, n)).round(1)
+comp_a = (total_a * rng.normal(0.36, 0.08, n)).round(1)
+fb, fa = comp_b / total_b, comp_a / total_a
+pd.DataFrame({"Audit": range(1, n + 1),
+              "Before compostable (lb)": comp_b, "Before total (lb)": total_b,
+              "Before fraction": fb.round(3),
+              "After compostable (lb)": comp_a, "After total (lb)": total_a,
+              "After fraction": fa.round(3)})
+```
+
+```{python}
+#| label: worked-test
+test = stats.ttest_ind(fb, fa, equal_var=False, alternative="greater")
+ci = stats.ttest_ind(fb, fa, equal_var=False).confidence_interval()
+drop = fb.mean() - fa.mean()
+verdict = "supports" if test.pvalue < 0.05 else "does not support"
+p_text = "< 0.001" if test.pvalue < 0.001 else f"= {test.pvalue:.3f}"
+Markdown(f"The mean compostable fraction went from {fb.mean():.1%} to {fa.mean():.1%}, "
+         f"a drop of {drop*100:.1f} points (95% CI {ci.low*100:.1f} to {ci.high*100:.1f}; "
+         f"one-sided p {p_text}). This {verdict} a reduction.")
+```
+
+Even a significant drop would not prove the signs caused it. Enrollment, events, or menu changes could also explain it. A comparison location without new signs would help.
 
 ## Special Focus Deliverable and Findings
 
@@ -237,11 +346,18 @@ This information could help the school make better decisions about which product
 
 ## Recommendations
 
-*Synthesize the evidence into a clear recommendation for the client's system, metrics, and future audit strategy. State what is ready to use and what requires further work.*
+We recommend using the spreadsheet now and moving to the SQL database as the data grows. The spreadsheet is inexpensive, needs little training, and already holds our audit records. A database would better prevent inconsistent entries and make it easier to compare buildings and time periods. We suggest switching when the spreadsheet becomes difficult to manage, for example when several buildings are audited regularly or several people enter data. Before switching, the database should be tested to confirm its totals match the spreadsheet.
+
+We also recommend tracking the diversion rate and landfill cost share, using consistent sorting rules, and collecting about 29 audits before and 29 after any intervention, based on our higher-variation estimate.
+Use the spreadsheet now, move to the database as data grow, track both metrics, and collect baseline audits before any intervention. Cost estimates need sourced fees before use.
 
 ## Proposed Implementation Steps
 
-*Propose a realistic sequence of steps, including who would enter data, maintain the system, check data quality, and review results. Identify important decisions the client or management must make before adopting the solution.*
+1. Management chooses a data owner, audit locations, and schedule.
+2. Trained student auditors enter data using shared sorting rules.
+3. The data owner checks entries weekly and backs up files.
+4. Staff collect baseline audits, then introduce one intervention.
+5. Staff repeat the audits and review results each term.
 
 ## Limitations and Future Work
 
@@ -254,8 +370,6 @@ In the future, we recommend conducting more audits across different buildings an
 *Discuss limitations of three actual audits, synthetic testing, external metric estimates, and simulation assumptions. Identify practical next steps that could strengthen future intervention evaluation.*
 
 # References
-
-*Provide full, consistent citations for the campus sustainability and zero-waste plans, published values used in the metrics, technical resources, and all other cited materials. Include working links or identifiers where available. Delete this instruction before submission.*
 
 Local Worm Guy. What Is Compostable?
 https://www.localwormguy.com/what-is-compostable.html
