@@ -112,15 +112,14 @@ Relational database: A relational database stores information in several separat
 Why these differences matter: In a spreadsheet, the same building name or unit can be typed in different ways, and a typo can quietly create a "new" building. In a database, each building is stored once, so entries stay consistent and the system can reject invalid or incomplete records. This becomes more important as audits accumulate over many terms and buildings. However, one tradeoff is that a database takes more setup and skill to use.
 
 Link to spreadsheet: 
-https://github.com/JAX1YE3/Data-311_project1/blob/1c380ab1c0305bc0332d7e82df2f1d028dd50fd1/data/landfill_recyc_comp_audit.xlsx
+https://github.com/JAX1YE3/Data-311_project1/blob/main/data/landfill_recyc_comp_audit.xlsx
 
 link to SQL files: 
-https://github.com/JAX1YE3/Data-311_project1/blob/1c380ab1c0305bc0332d7e82df2f1d028dd50fd1/analysis/Waste_Audits.sql
+https://github.com/JAX1YE3/Data-311_project1/blob/main/database/Waste_Audits.sql
 
-https://github.com/JAX1YE3/Data-311_project1/blob/1c380ab1c0305bc0332d7e82df2f1d028dd50fd1/analysis/Waste_Insertion.sql
+https://github.com/JAX1YE3/Data-311_project1/blob/main/database/Waste_Insertion.sql
 
-https://github.com/JAX1YE3/Data-311_project1/blob/1c380ab1c0305bc0332d7e82df2f1d028dd50fd1/analysis/Waste_Query.sql
-
+https://github.com/JAX1YE3/Data-311_project1/blob/main/database/Waste_Query.sql
 
 ## Validation and System Testing
 
@@ -184,7 +183,7 @@ We set the Type I error rate, which is when falsely conclude the intervention wo
 
 Some key assumptions that we have are that audits are independent of one another, audits are representative of campus landfill waste and before and after audits are collected the same way (same sorting rules, similar locations and times). 
 
-## Special Focus: [Worm Composting]
+## Special Focus: Worm Composting
 
 Our special focus is figuring out what percentage of the compost is actually compostable and how much of that percentage is actually compostable by worms. Since a lot of our compost goes to a local worm guy, anything the worms can't process is either a burden on the vendor or gets lost. An additional goal we also want to figure out is the costs of composting with worms and what we do with the stuff that isn't compostable with worms.
 
@@ -367,7 +366,6 @@ Another limitation is that we did not strictly separate worm-compatible material
 
 In the future, we recommend conducting more audits across different buildings and weeks, separating worm-compatible materials, and collecting data before and after an intervention to determine whether waste disposal practices have improved.
 
-*Discuss limitations of three actual audits, synthetic testing, external metric estimates, and simulation assumptions. Identify practical next steps that could strengthen future intervention evaluation.*
 
 # References
 
