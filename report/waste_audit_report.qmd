@@ -340,7 +340,7 @@ Our special-focus deliverable is a guide about worm composting at Cal Poly Humbo
 
 This information could help the school make better decisions about which products to purchase and educate students on proper waste disposal. Future audits could also separate materials accepted by Local Worm Guy from other compostable materials to better understand how much waste could be diverted through their service.
 
-[Special Focus Deliverable](Special%20Focus%20Deliverable.pdf)
+[Special Focus Deliverable](../special_focus/special_focus_deliverable.pdf)
 
 # Conclusion
 
