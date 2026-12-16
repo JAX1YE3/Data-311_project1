@@ -81,6 +81,9 @@ divertible_frac = (audit["Compostable"] + audit["Recycling"]) / total
 Cal Poly Humboldt needs a reliable way to track waste going to landfill, recycling, and compost, and to tell whether changes such as new bins or signage help. We designed a spreadsheet and a relational (SQL) database to store audit records, defined a sustainability and an economic metric, and used simulation to estimate how much auditing an intervention study needs.
 
 In our two Library landfill audits, `{python} f"{divertible_frac:.0%}"` of the sorted weight was recyclable or compostable. We recommend a phased approach: collect data in the spreadsheet now and move to the database as audits accumulate.
+To detect a 10-point drop in compostable material after an intervention, we estimate the campus needs about 14 to 29 landfill audits before the change and the same number after, depending on how much audits vary. Our two real audits differed widely (60% and 38% compostable), so we recommend planning for 29 until more baseline audits narrow this estimate. As next steps, we recommend naming a data owner, running regular baseline audits across several buildings with the same sorting rules, and recording worm-compatible compost separately so the campus can see how much material its worm-composting vendor can accept.
+
+All project files are available at <https://github.com/JAX1YE3/Data-311_project1>.
 
 
 # Introduction
@@ -177,7 +180,7 @@ Compostable fraction = compostable weight found in landfill (lbs) / total audite
 
 A lower fraction after an intervention (such as new signage or bins) means less compostable material is being thrown away. In our spreadsheet, this is the compost weight recorded in landfill audits divided by their total weight.
 
-We want to detect a drop of 10 percentage points, for example from [40%] to [30%]. Smaller changes would be hard to separate from normal audit-to-audit variation and probably wouldn't justify the cost of an intervention.
+We want to detect a drop of 10 percentage points, for example from 47% to 37%. Smaller changes would be hard to separate from normal audit-to-audit variation and probably wouldn't justify the cost of an intervention.
 
 We set the Type I error rate, which is when falsely conclude the intervention worked when it didn't at no more than 5%. We set the Type II error rate, which is when we missed a real change of the size above at no more than 20%, which means at least 80% power. The sampling unit is one landfill audit: one bin or building sorted in one week. Each audit produces one compostable fraction, and these fractions are what we compare before and after.
 
@@ -263,7 +266,7 @@ We recommend starting with the spreadsheet, using fixed building names and input
 
 ## Economic and Sustainability Metrics: Examples
 
-**Sustainability: diversion rate.** In our two Library landfill audits, 79.34 of 126.44 lb was compost or recycling, a diversion rate of 62.8%. This shows an opportunity to improve sorting through signage, bin access, and education.
+**Sustainability: diversion rate.** In our two Library landfill audits, compost was 59.30 lb and landfill was 46.34 lb, a compost diversion rate of 56.1%.. This shows an opportunity to improve sorting through signage, bin access, and education.
 
 **Financial: landfill cost share.** Landfill accounts for \$296,000 of \$367,500 in known annual waste costs, or 80.54%. This makes landfill waste a clear target for reduction, although we cannot yet estimate the savings.
 
@@ -348,7 +351,6 @@ This information could help the school make better decisions about which product
 We recommend using the spreadsheet now and moving to the SQL database as the data grows. The spreadsheet is inexpensive, needs little training, and already holds our audit records. A database would better prevent inconsistent entries and make it easier to compare buildings and time periods. We suggest switching when the spreadsheet becomes difficult to manage, for example when several buildings are audited regularly or several people enter data. Before switching, the database should be tested to confirm its totals match the spreadsheet.
 
 We also recommend tracking the diversion rate and landfill cost share, using consistent sorting rules, and collecting about 29 audits before and 29 after any intervention, based on our higher-variation estimate.
-Use the spreadsheet now, move to the database as data grow, track both metrics, and collect baseline audits before any intervention. Cost estimates need sourced fees before use.
 
 ## Proposed Implementation Steps
 
