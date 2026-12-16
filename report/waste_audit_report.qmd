@@ -441,4 +441,3 @@ individual submission. Each student provides their own role-matched peer feedbac
 
 # Acknowledgments {-}
 
-*Thank the students on the other team who reviewed your draft report and GitHub deliverables before final submission. Identify each reviewer by name, specify the feedback they provided (including which section, prototype, calculation, or file they reviewed), and explain what you changed in response. You may also acknowledge constructive suggestions you did not adopt, with a brief reason. Keep this professional and concise; do not include grading information.*
