@@ -232,7 +232,7 @@ Two audits from one building cannot represent the campus or show the effect of a
 ```{python}
 #| label: tbl-synthetic
 #| tbl-cap: "SYNTHETIC data: database totals checked against direct totals"
-records = pd.read_excel("landfill_recyc_comp_audit.xlsx",
+records = pd.read_excel("../data/landfill_recyc_comp_audit.xlsx",
                         sheet_name="Audit_Records")
 syn = records[records["record_type"] == "Synthetic Data"]
 
