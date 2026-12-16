@@ -266,7 +266,7 @@ We recommend starting with the spreadsheet, using fixed building names and input
 
 ## Economic and Sustainability Metrics: Examples
 
-**Sustainability: diversion rate.** In our two Library landfill audits, compost was 59.30 lb and landfill was 46.34 lb, a compost diversion rate of 56.1%.. This shows an opportunity to improve sorting through signage, bin access, and education.
+**Sustainability: diversion rate.** In our two Library landfill audits, compost was 59.30 lb and landfill was 46.34 lb, a compost diversion rate of 56.1%. This shows an opportunity to improve sorting through signage, bin access, and education.
 
 **Financial: landfill cost share.** Landfill accounts for \$296,000 of \$367,500 in known annual waste costs, or 80.54%. This makes landfill waste a clear target for reduction, although we cannot yet estimate the savings.
 
