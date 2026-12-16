@@ -53,7 +53,6 @@ sqlite3 waste_audit.db < database/Waste_Audits.sql
 sqlite3 waste_audit.db < database/Waste_Insertion.sql
 sqlite3 waste_audit.db < database/Waste_Query.sql
 ```
-No installation of a database server is needed; [DB Browser for SQLite](https://sqlitebrowser.org/) also works (open `waste_audit.db`, then run each file under *Execute SQL*). The queries show each audit's weights and diversion rate, a real-vs-synthetic comparison, a building summary for real audits, and a check that flags audits whose volume percentages don't add up to 100%.
 
 **Synthetic data:**
 ```bash
